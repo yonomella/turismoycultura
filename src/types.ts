@@ -1,0 +1,44 @@
+export type CategoriaLugar =
+  | 'patrimonio'
+  | 'religioso'
+  | 'naturaleza'
+  | 'museo'
+  | 'arqueologia'
+  | 'gastronomia';
+
+export interface Lugar {
+  id: string;
+  nombre: string;
+  categoria: CategoriaLugar;
+  /** [latitud, longitud]. Coordenadas aproximadas: revisar sobre el terreno. */
+  coordenadas: [number, number];
+  descripcion: string;
+}
+
+export interface Leyenda {
+  titulo: string;
+  texto: string;
+}
+
+export interface Fiesta {
+  nombre: string;
+  /** Cuándo se celebra, en texto legible ("2 de mayo", "Semana Santa"). */
+  cuando: string;
+  descripcion: string;
+}
+
+export interface Municipio {
+  /** Se usa en la URL: /caravaca */
+  id: string;
+  nombre: string;
+  /** Una línea que resume el municipio, se muestra al pasar por el mapa. */
+  sena: string;
+  intro: string;
+  centro: [number, number];
+  zoom: number;
+  historia: string[];
+  leyendas: Leyenda[];
+  fiestas: Fiesta[];
+  sabores: string[];
+  lugares: Lugar[];
+}
