@@ -1,0 +1,872 @@
+/*
+ * Paleta tomada del paisaje del Noroeste: caliza de las sierras, pinar,
+ * uva Monastrell de Bullas, agua del Segura y esparto.
+ */
+:root {
+  --caliza: #e7eae1;
+  --caliza-oscura: #d6dbcc;
+  --pino: #1f3a2e;
+  --tinta: #1e2622;
+  --tinta-suave: #4a564f;
+  --monastrell: #7b2342;
+  --monastrell-oscuro: #5e1832;
+  --segura: #2f6b7a;
+  --esparto: #b89b4e;
+  --blanco: #fbfcf8;
+
+  --serif: 'Alegreya', Georgia, serif;
+  --sans: 'Alegreya Sans', system-ui, sans-serif;
+
+  /* Escala tipográfica 1.25 (tercera mayor) */
+  --t-0: 1rem;
+  --t-1: 1.25rem;
+  --t-2: 1.563rem;
+  --t-3: 1.953rem;
+  --t-4: 2.441rem;
+  --t-5: clamp(2.6rem, 5.4vw, 4.4rem);
+
+  --ancho: 72rem;
+  --medida: 38rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--caliza);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--pino);
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--monastrell);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--monastrell-oscuro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--segura);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--pino);
+  color: var(--blanco);
+  font-family: var(--sans);
+  z-index: 2000;
+}
+
+.saltar:focus {
+  top: 1rem;
+}
+
+/* ---------- Botones y controles ---------- */
+
+.boton {
+  display: inline-block;
+  padding: 0.65rem 1.3rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--monastrell);
+  color: var(--blanco);
+  font: 700 var(--t-0) / 1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--monastrell-oscuro);
+  color: var(--blanco);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--monastrell);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.marca {
+  font-family: var(--serif);
+  font-size: var(--t-2);
+  font-weight: 800;
+  color: var(--pino);
+  text-decoration: none;
+}
+
+.marca span {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  font-family: var(--sans);
+}
+
+.nav a,
+.nav button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  font: 500 var(--t-0) var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+  color: var(--monastrell);
+}
+
+.nav .nav-entrar {
+  padding: 0.4rem 0.9rem;
+  border: 1.5px solid var(--pino);
+  border-radius: 3px;
+}
+
+.nav-usuario {
+  display: inline-flex;
+  gap: 0.75rem;
+  color: var(--tinta-suave);
+}
+
+.nav-usuario button {
+  text-decoration: underline;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem;
+  align-items: center;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.portada h1 {
+  font-size: var(--t-5);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
+  margin-bottom: 1.5rem;
+}
+
+.portada-intro {
+  max-width: 30rem;
+  font-size: var(--t-1);
+  color: var(--tinta-suave);
+}
+
+.lista-municipios {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--caliza-oscura);
+}
+
+.lista-municipios a {
+  display: block;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--caliza-oscura);
+  color: var(--pino);
+  font-size: var(--t-2);
+  font-style: italic;
+  text-decoration: none;
+  transition: padding-left 0.2s ease, color 0.2s ease;
+}
+
+.lista-municipios a.activo,
+.lista-municipios a:hover {
+  padding-left: 0.75rem;
+  color: var(--monastrell);
+}
+
+.portada-mapa {
+  margin: 0;
+}
+
+.portada-mapa figcaption {
+  min-height: 3.4em;
+  margin-top: 0.75rem;
+  font-family: var(--sans);
+  font-size: var(--t-1);
+  color: var(--tinta-suave);
+}
+
+.portada-mapa figcaption strong {
+  color: var(--pino);
+}
+
+/* ---------- Mapa SVG de la comarca ---------- */
+
+.mapa-comarca {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.zona polygon {
+  stroke: var(--caliza);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+  cursor: pointer;
+}
+
+.zona-moratalla polygon { fill: #3e6b4f; }
+.zona-caravaca polygon { fill: #6f8a4b; }
+.zona-cehegin polygon { fill: #9da266; }
+.zona-calasparra polygon { fill: #c2c98d; }
+.zona-bullas polygon { fill: #8f5d72; }
+
+.zona.activa polygon {
+  fill: var(--monastrell);
+  stroke: var(--blanco);
+  stroke-width: 4;
+}
+
+.zona:focus {
+  outline: none;
+}
+
+.zona:focus-visible polygon {
+  stroke: var(--segura);
+  stroke-width: 6;
+}
+
+.etiquetas text {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-style: italic;
+  font-weight: 500;
+  fill: var(--blanco);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: rgb(31 58 46 / 0.35);
+  stroke-width: 3px;
+}
+
+.etiquetas text.activa {
+  font-weight: 800;
+}
+
+/* ---------- Historia de la comarca ---------- */
+
+.historia-comarca {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 5rem;
+  border-top: 1px solid var(--caliza-oscura);
+}
+
+.historia-comarca h2 {
+  font-size: var(--t-4);
+  margin-bottom: 1rem;
+}
+
+.entradilla {
+  max-width: var(--medida);
+  font-size: var(--t-1);
+  color: var(--tinta-suave);
+}
+
+.cronologia {
+  list-style: none;
+  max-width: 46rem;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.cronologia li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 2rem;
+  padding: 0 0 2.25rem;
+}
+
+/* Línea del tiempo entre las etapas */
+.cronologia li::before {
+  content: '';
+  position: absolute;
+  left: 12.95rem;
+  top: 0.55rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--caliza-oscura);
+}
+
+.cronologia li::after {
+  content: '';
+  position: absolute;
+  left: 12.6rem;
+  top: 0.4rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--esparto);
+}
+
+.cronologia li:last-child::before {
+  display: none;
+}
+
+.cronologia h3 {
+  font-size: var(--t-1);
+  font-style: italic;
+  font-weight: 500;
+  text-align: right;
+}
+
+.cronologia p {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+/* ---------- Página de municipio ---------- */
+
+.municipio {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1rem 1.5rem 4rem;
+}
+
+.volver {
+  font-family: var(--sans);
+  font-size: var(--t-0);
+}
+
+.municipio-cabecera h1 {
+  margin: 0.75rem 0 1rem;
+  font-size: var(--t-5);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+.municipio-mapa {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1.5rem;
+  margin: 2.5rem 0 4rem;
+}
+
+.mapa-municipio {
+  height: 30rem;
+  border-radius: 4px;
+  z-index: 0;
+}
+
+.lugares {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--caliza-oscura);
+  font-family: var(--sans);
+}
+
+.lugares button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--caliza-oscura);
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lugares button:hover,
+.lugares button[aria-pressed='true'] {
+  background: var(--blanco);
+}
+
+.lugar-nombre {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.lugar-categoria {
+  grid-column: 2;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+
+.punto {
+  grid-row: span 2;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+}
+
+/* Color por categoría: compartido por la lista y los marcadores del mapa */
+.punto-patrimonio, .marcador-patrimonio span { background: var(--pino); }
+.punto-religioso, .marcador-religioso span { background: var(--monastrell); }
+.punto-naturaleza, .marcador-naturaleza span { background: #4f8a5b; }
+.punto-museo, .marcador-museo span { background: var(--segura); }
+.punto-arqueologia, .marcador-arqueologia span { background: #9a6b2f; }
+.punto-gastronomia, .marcador-gastronomia span { background: var(--esparto); }
+
+.marcador {
+  background: none;
+  border: 0;
+}
+
+.marcador span {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--blanco);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 1px 3px rgb(30 38 34 / 0.45);
+}
+
+.leaflet-container {
+  font-family: var(--sans);
+}
+
+.leaflet-popup-content {
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.popup-titulo {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--pino);
+}
+
+.popup-categoria {
+  color: var(--tinta-suave);
+}
+
+.leaflet-popup-content p {
+  margin: 0.5em 0 0;
+}
+
+.municipio-cuerpo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 4rem;
+}
+
+.municipio-cuerpo h2 {
+  margin-bottom: 1rem;
+  font-size: var(--t-3);
+}
+
+.municipio-cuerpo section {
+  max-width: var(--medida);
+}
+
+.fiestas {
+  margin: 0;
+}
+
+.fiestas div {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--caliza-oscura);
+}
+
+.fiestas dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  font-weight: 700;
+  color: var(--pino);
+}
+
+.fiesta-cuando {
+  font-family: var(--sans);
+  font-weight: 500;
+  color: var(--monastrell);
+}
+
+.fiestas dd {
+  margin: 0.25rem 0 0;
+}
+
+.leyendas blockquote {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--esparto);
+}
+
+.leyendas h3 {
+  margin-bottom: 0.4rem;
+  font-size: var(--t-1);
+  font-style: italic;
+}
+
+.leyendas blockquote p {
+  margin: 0;
+}
+
+.vacio {
+  color: var(--tinta-suave);
+}
+
+.sabores {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.otros-municipios {
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--caliza-oscura);
+}
+
+.otros-municipios h2 {
+  margin-bottom: 1rem;
+  font-size: var(--t-2);
+}
+
+.otros-municipios ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 2rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.otros-municipios a {
+  display: block;
+  text-decoration: none;
+}
+
+.otro-nombre {
+  display: block;
+  font-size: var(--t-1);
+  font-weight: 700;
+  font-style: italic;
+}
+
+.otro-sena {
+  color: var(--tinta-suave);
+  font-size: 1rem;
+}
+
+.no-encontrado {
+  max-width: var(--medida);
+  margin: 4rem auto;
+  padding: 0 1.5rem;
+}
+
+.no-encontrado h1 {
+  margin-bottom: 1rem;
+  font-size: var(--t-4);
+}
+
+/* ---------- Pie y suscripción ---------- */
+
+.pie {
+  background: var(--pino);
+  color: var(--caliza);
+}
+
+.pie-suscripcion {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+}
+
+.pie-suscripcion h2 {
+  margin-bottom: 0.5rem;
+  font-size: var(--t-3);
+  color: var(--blanco);
+}
+
+.form-suscripcion {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: 32rem;
+  margin-top: 1.25rem;
+}
+
+.form-suscripcion input {
+  flex: 1 1 14rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font: var(--t-0) var(--sans);
+}
+
+.form-suscripcion .aviso {
+  flex-basis: 100%;
+}
+
+.pie .aviso-ok {
+  color: #cfe3c4;
+}
+
+.pie .aviso-error {
+  color: #f3c1cf;
+}
+
+.pie-legal {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 1.5rem;
+  border-top: 1px solid rgb(231 234 225 / 0.2);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+}
+
+.pie .enlace {
+  color: var(--caliza);
+}
+
+/* ---------- Diálogos y formularios ---------- */
+
+.dialogo {
+  width: min(28rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--blanco);
+  color: var(--tinta);
+  box-shadow: 0 20px 50px rgb(31 58 46 / 0.35);
+}
+
+.dialogo::backdrop {
+  background: rgb(31 58 46 / 0.55);
+}
+
+.dialogo[open] {
+  animation: aparecer 0.2s ease-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.dialogo-contenido {
+  padding: 1.5rem;
+}
+
+.dialogo-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.dialogo-cabecera h2 {
+  font-size: var(--t-2);
+}
+
+.boton-cerrar {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: none;
+  color: var(--tinta-suave);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  font-family: var(--sans);
+}
+
+.form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+.form input,
+.form textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #b9c0b1;
+  border-radius: 3px;
+  background: var(--blanco);
+  font: var(--t-0) var(--sans);
+}
+
+.form-intro {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+.ayuda {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--pino);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.selector button {
+  padding: 0.55rem;
+  border: 0;
+  background: none;
+  color: var(--pino);
+  font: 500 var(--t-0) var(--sans);
+  cursor: pointer;
+}
+
+.selector button[aria-selected='true'] {
+  background: var(--pino);
+  color: var(--blanco);
+}
+
+.aviso {
+  margin: 0;
+  font-family: var(--sans);
+}
+
+.aviso-ok {
+  color: #2d6a3e;
+}
+
+.aviso-error {
+  color: var(--monastrell);
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+
+@media (max-width: 860px) {
+  .portada,
+  .municipio-mapa,
+  .municipio-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portada {
+    gap: 2rem;
+  }
+
+  .mapa-municipio {
+    height: 22rem;
+  }
+
+  .cronologia li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    padding-left: 1.75rem;
+  }
+
+  .cronologia li::before {
+    left: 0.4rem;
+  }
+
+  .cronologia li::after {
+    left: 0;
+  }
+
+  .cronologia h3 {
+    text-align: left;
+  }
+
+  .cronologia p {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .cabecera {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav {
+    gap: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

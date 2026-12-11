@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Próximamente: Turismo y Cultura. Descubre los mejores destinos turísticos y culturales de España.">
+    <title>Próximamente | Turismo y Cultura</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="contenido">
+        <!-- Logo (opcional) -->
+        <!-- <img src="logo.png" alt="Turismo y Cultura" class="logo"> -->
+
+        <h1>Próximamente</h1>
+        <p>Estamos trabajando en nuestro nuevo sitio web de turismo y cultura. Muy pronto podrás descubrir los mejores destinos, rutas y experiencias culturales de la comarca del noroeste en Murcia.</p>
+
+        <!-- Contador de días -->
+        <p id="contador"></p>
+
+        <!-- Spinner (opcional) -->
+        <div class="spinner"></div>
+
+         <div class="contenedor-mapa">
+
+        <svg
+            class="mapa"
+            viewBox="0 0 662 552"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Mapa interactivo de los municipios de Moratalla, Caravaca, Cehegín, Calasparra y Bullas"
+        >
+
+            <!-- MORATALLA -->
+            <polygon
+                id="moratalla"
+                class="zona"
+                tabindex="0"
+                role="button"
+                aria-label="Moratalla"
+                points="
+                536,27 532,23 526,22 524,18 519,20 518,27
+                514,29 509,27 508,23 498,21 490,11 487,11
+                487,15 483,19 471,13 470,27 452,25 460,32
+                459,37 437,43 431,56 424,61 412,59 404,63
+                389,79 371,93 344,103 313,109 302,115 281,112
+                266,96 256,97 245,92 233,100 225,113 219,132
+                194,160 177,167 151,172 115,197 108,214 109,223
+                85,260 86,273 77,289 56,311 32,327 21,338
+                21,345 15,356 11,374 26,387 48,399 67,398
+                117,367 128,349 137,348 169,324 193,300
+                243,274 252,274 267,264 291,257 298,260
+                319,261 337,256 346,256 357,250 388,254
+                420,249 425,246 430,248 447,246 463,233
+                464,229 477,215 490,206 489,176 494,160
+                494,144 500,137 505,136 507,129 500,123
+                500,111 506,108 517,108 514,103 519,97
+                528,98 532,106 536,99 536,92 546,89
+                548,72 540,67 530,54 530,41 535,38
+                "
+                onclick="window.location.href='moratalla.html'"
+            />
+
+            <!-- CARAVACA -->
+            <polygon
+                id="caravaca"
+                class="zona"
+                tabindex="0"
+                role="button"
+                aria-label="Caravaca"
+                points="
+                436,253 434,251 394,256 388,259 357,254
+                351,259 325,264 301,265 295,262 286,262
+                264,270 257,277 241,280 201,300 188,310
+                176,324 165,330 139,352 129,355 126,364
+                116,373 74,400 48,404 49,415 64,441
+                80,453 84,463 91,470 130,491 147,508
+                149,513 154,510 161,511 164,505 188,502
+                205,518 207,523 217,528 222,528 228,518
+                239,518 269,534 282,521 289,524 295,521
+                300,528 308,531 307,525 337,498 372,473
+                406,441 423,432 426,427 425,409 428,389
+                423,372 420,331 424,297 436,286 436,273
+                433,271
+                "
+                onclick="window.location.href='caravaca.html'"
+            />
+
+            <!-- CEHEGÍN -->
+            <polygon
+                id="cehegin"
+                class="zona"
+                tabindex="0"
+                role="button"
+                aria-label="Cehegín"
+                points="
+                520,210 492,210 487,212 474,223 465,238
+                456,242 447,251 440,252 436,266 439,273
+                439,288 427,298 424,345 426,369 432,391
+                428,414 430,425 428,428 437,428 449,439
+                465,448 497,452 510,443 518,431 524,427
+                525,414 521,408 524,403 512,377 512,340
+                516,332 530,318 537,316 542,309 556,299
+                572,297 588,302 580,233 568,230 557,223
+                544,221 543,218 524,214
+                "
+                onclick="window.location.href='cehegin.html'"
+            />
+
+            <!-- CALASPARRA -->
+            <polygon
+                id="calasparra"
+                class="zona"
+                tabindex="0"
+                role="button"
+                aria-label="Calasparra"
+                points="
+                611,78 600,77 586,83 552,80 549,92
+                540,96 540,101 534,109 528,109 525,101
+                520,101 521,109 519,112 504,113 504,122
+                507,122 515,131 511,131 508,138 497,146
+                498,159 493,176 493,207 515,207 562,223
+                570,228 580,229 616,200 620,177 623,174
+                623,154 619,115 609,85
+                "
+                onclick="window.location.href='calasparra.html'"
+            />
+
+            <!-- BULLAS -->
+            <polygon
+                id="bullas"
+                class="zona"
+                tabindex="0"
+                role="button"
+                aria-label="Bullas"
+                points="
+                583,304 575,301 555,304 532,321 518,335
+                515,341 516,363 514,370 522,394 528,403
+                528,406 525,407 526,424 547,412 558,402
+                562,391 592,350 594,340 597,337 589,309
+                "
+                onclick="window.location.href='bullas.html'"
+            />
+
+            <!-- ETIQUETAS: siempre por encima de las zonas -->
+            <g class="etiquetas">
+                <text class="etiqueta" x="289" y="202">
+                    Moratalla
+                </text>
+
+                <text class="etiqueta" x="264" y="389">
+                    Caravaca
+                </text>
+
+                <text class="etiqueta" x="489" y="307">
+                    Cehegín
+                </text>
+
+                <text class="etiqueta" x="563" y="153">
+                    Calasparra
+                </text>
+
+                <text class="etiqueta" x="555" y="356">
+                    Bullas
+                </text>
+            </g>
+
+        </svg>
+
+        <!-- Botones -->
+        <div>
+            <div class="contenedor-botones">
+                <button type="button" class="boton"
+                    onclick="abrirFormulario()" id="buttonContacto">
+                    Contáctanos
+                </button>
+            </div>
+
+            <!-- Modal de contacto -->
+            <div id="modalContacto" class="formularioConsulta">
+                <div class="modal-contenido">
+                    <h2>Contacta con nosotros</h2>
+                    <p>Envíanos tus dudas o consultas y te responderemos lo antes posible.</p>
+
+                    <form action="mailto:hola@turismoycultura.es"
+                        class="formulario"
+                        method="post"
+                        <div>
+                            <input
+                                class="textarea"
+                                type="email"
+                                id="correo"
+                                name="Correo"
+                                placeholder="Tu email"
+                                required
+                            >
+                        </div>
+
+                        <h3>Tu comentario</h3>
+                        <div>
+                            <textarea
+                                id="consulta"
+                                name="Consulta"
+                                placeholder="Escribe aquí tu consulta..."
+                                rows="5"
+                                required
+                                class="textarea"
+                            ></textarea>
+                        </div>
+                        <div>
+                            <button type="submit" class="boton">
+                                Enviar consulta
+                            </button>
+                            <button type="button" class="boton"
+                                onclick="cerrarFormulario()"
+                                aria-label="Cerrar formulario">
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <a href="#" class="boton">Suscríbete para novedades</a>
+        </div>
+
+        <!-- Formulario de suscripción (ejemplo con Google Forms) -->
+        <div class="formulario">
+            <p>Suscríbete para recibir novedades:</p>
+            <form action="https://forms.gle/ejemplo" method="GET">
+                <input type="email" name="email" placeholder="Tu email" required>
+                <button type="submit">Suscríbeme</button>
+            </form>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="redes">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Turismo y Cultura. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Contador de días -->
+    <script>
+        // Fecha de lanzamiento (cambiadla por vuestra fecha)
+        const fechaLanzamiento = new Date('2027-01-01T00:00:00').getTime();
+
+        function actualizarContador() {
+            const ahora = new Date().getTime();
+            const distancia = fechaLanzamiento - ahora;
+
+            // Cálculo de días, horas, minutos y segundos
+            const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+            // Mostrar el contador en el HTML
+            const contador = document.getElementById('contador');
+            if (contador) {
+                contador.innerHTML = `Faltan ${dias} días, ${horas} horas, ${minutos} minutos y ${segundos} segundos`;
+            }
+        }
+
+        function abrirFormulario() {
+            document.getElementById('modalContacto').style.display = '';
+            document.getElementById('buttonContacto').style.display = 'none';
+        }
+
+        function cerrarFormulario() {
+            document.getElementById('modalContacto').style.display = 'none';
+            document.getElementById('buttonContacto').style.display = 'inline-block';
+        }
+
+        // Cerrar al pulsar fuera del contenido del modal
+        modalContacto.addEventListener('click', function(event) {
+            if (event.target === modalContacto) {
+                cerrarFormulario();
+            }
+        });
+
+        // Cerrar al pulsar fuera de la ventana
+        document.getElementById('modalContacto').addEventListener('click', function(event) {
+            if (event.target === this) {
+                cerrarFormulario();
+            }
+        });
+
+        // Cerrar con la tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                cerrarFormulario();
+            }
+        });
+
+        // Actualizar el contador cada segundo
+        setInterval(actualizarContador, 1000);
+        actualizarContador(); // Llamada inicial
+    </script>
+</body>
+</html>
